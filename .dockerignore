@@ -1,0 +1,5 @@
+*
+!requirements.txt
+!api.py
+!conversor/
+**/__pycache__/

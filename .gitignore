@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Saída padrão e arquivos temporários do download
+musicas/
+*.part
+*.ytdl
+*.webp
+*.jpg
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+/docs
+
+# Segredos
+.env
