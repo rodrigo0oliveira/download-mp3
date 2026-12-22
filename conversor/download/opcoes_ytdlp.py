@@ -6,10 +6,15 @@ import re
 
 from yt_dlp.postprocessor.common import PostProcessor
 
+from conversor.download.acesso_youtube import montar_opcoes_de_acesso
 from conversor.download.modelos import Notificador
 from conversor.download.youtube import LoggerSilencioso
 
 BYTES_POR_MB = 1_048_576
+
+# Sem áudio separado, é preciso baixar o vídeo junto: em 480p o áudio é igual ao do 1080p
+# e o arquivo é bem menor. Em 360p a qualidade do áudio já cai.
+FORMATO = "bestaudio/best[height<=480]/best"
 
 
 class MetadadosPP(PostProcessor):
@@ -35,7 +40,7 @@ class MetadadosPP(PostProcessor):
 def montar_opcoes(modelo_saida: str, historico: str, qualidade: int,
                   notificador: Notificador, logger: LoggerSilencioso) -> dict:
     return {
-        "format": "bestaudio/best",
+        "format": FORMATO,
         "outtmpl": {"default": modelo_saida},
         "download_archive": historico,
         "writethumbnail": True,
@@ -49,6 +54,7 @@ def montar_opcoes(modelo_saida: str, historico: str, qualidade: int,
         "progress_hooks": [_criar_gancho_progresso(notificador)],
         "postprocessor_hooks": [_criar_gancho_conversao(notificador)],
         "postprocessors": _montar_pos_processadores(qualidade),
+        **montar_opcoes_de_acesso(),
     }
 
 

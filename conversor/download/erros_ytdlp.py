@@ -18,8 +18,12 @@ SINAIS_REDE = (
     "getaddrinfo failed", "network is unreachable", "http error 5",
 )
 
+# O YouTube responde assim a links cortados ou de playlists que não existem.
+SINAIS_LINK_INEXISTENTE = ("http error 400", "http error 404")
+
 # A ordem importa: os motivos específicos vêm antes dos genéricos.
 MOTIVOS = (
+    (("not a bot",), "o YouTube bloqueou o servidor (configure ou renove o YOUTUBE_COOKIES)"),
     (("private video",), "vídeo privado"),
     (("sign in to confirm your age",), "restrito por idade (exige login)"),
     (("members-only", "join this channel"), "exclusivo para membros do canal"),
@@ -35,6 +39,10 @@ LIMITE_MENSAGEM = 200
 
 def eh_video_indisponivel(mensagem: str) -> bool:
     return _contem_algum(mensagem, SINAIS_INDISPONIVEL)
+
+
+def eh_link_inexistente(mensagem: str) -> bool:
+    return _contem_algum(mensagem, SINAIS_LINK_INEXISTENTE)
 
 
 def eh_erro_de_rede(mensagem: str) -> bool:

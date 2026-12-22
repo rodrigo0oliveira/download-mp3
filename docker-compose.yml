@@ -8,6 +8,7 @@ services:
     environment:
       PORT: "8000"
       CONVERSOR_API_KEY: ${CONVERSOR_API_KEY:?defina CONVERSOR_API_KEY no arquivo .env}
+      YOUTUBE_COOKIES: ${YOUTUBE_COOKIES:-}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/openapi.json')"]
       interval: 30s

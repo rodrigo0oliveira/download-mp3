@@ -7,7 +7,8 @@ from urllib.parse import urlparse
 import yt_dlp
 from yt_dlp.utils import DownloadError
 
-from conversor.download.erros_ytdlp import eh_erro_de_rede, traduzir_erro
+from conversor.download.acesso_youtube import montar_opcoes_de_acesso
+from conversor.download.erros_ytdlp import eh_erro_de_rede, eh_link_inexistente, traduzir_erro
 from conversor.download.modelos import ErroAmigavel, Faixa
 
 DOMINIOS_YOUTUBE = ("youtube.com", "youtu.be", "youtube-nocookie.com")
@@ -51,6 +52,7 @@ def extrair_info(url: str) -> dict:
         "no_warnings": True,
         "extract_flat": "in_playlist",
         "logger": logger,
+        **montar_opcoes_de_acesso(),
     }
     try:
         with yt_dlp.YoutubeDL(opcoes) as ydl:
@@ -83,6 +85,8 @@ def _eh_dominio_youtube(host: str | None) -> bool:
 
 
 def _erro_de_leitura(url: str, mensagem: str) -> ErroAmigavel:
+    if eh_link_inexistente(mensagem):
+        return ErroAmigavel("Vídeo ou playlist não encontrado. Confira se o link está completo.")
     if eh_erro_de_rede(mensagem):
         return ErroAmigavel(
             "Não foi possível acessar o YouTube. Verifique sua conexão "
