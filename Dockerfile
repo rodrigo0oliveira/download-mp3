@@ -21,5 +21,4 @@ USER app
 ENV PYTHONUNBUFFERED=1
 EXPOSE 8000
 
-# O Railway define a porta em PORT. Um único worker, pois o andamento fica em memória.
 CMD ["sh", "-c", "exec uvicorn api:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]
